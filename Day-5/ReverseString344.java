@@ -1,35 +1,25 @@
-import java.util.Scanner;
-import java.util.Arrays;
+// Approach : Two Pointer
 
-public class ReverseString344 {
+class Solution{
 
-    static class Solution {
-        public void reverseString(char[] s) {
-            int l = 0, r = s.length - 1;
+    public void reverseString(char[] arr){
 
-            while (l < r) {
-                char temp = s[l];
-                s[l] = s[r];
-                s[r] = temp;
-                l++;
-                r--;
-            }
+        int left = 0;
+        int right = arr.length - 1;
+
+        while(left < right){
+
+            char temp = arr[left];
+            arr[left] = arr[right];
+            arr[right] = temp;
+
+            left++;
+            right--;
         }
     }
-
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        Solution sol = new Solution();
-
-        System.out.print("Enter a string: ");
-        String input = sc.nextLine();
-
-        char[] arr = input.toCharArray();
-
-        sol.reverseString(arr);
-
-        System.out.println("Reversed string: " + Arrays.toString(arr));
-
-        sc.close();
-    }
 }
+
+/*
+Time Complexity : O(n)
+Space Complexity : O(1)
+*/

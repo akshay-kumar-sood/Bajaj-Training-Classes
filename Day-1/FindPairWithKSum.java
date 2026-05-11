@@ -1,34 +1,32 @@
-// concept : 2 pointer
+// Approach : Two Pointer
 
-public class FindPairWithKSum {
+class Solution{
+    
+    public boolean hasPair(int[] arr, int target){
 
-    public static void main(String[] args) {
+        int left = 0;
+        int right = arr.length - 1;
 
-        int[] numbers = {1, 2, 3, 4, 6};
-        int k = 6;
+        while(left < right){
 
-        int start = 0;
-        int end = numbers.length - 1;
+            int sum = arr[left] + arr[right];
 
-        boolean isPresent = false;
-
-        
-        while (start < end) {
-
-            int currentSum = numbers[start] + numbers[end];
-
-            if (currentSum == k) {
-                isPresent = true;
-                break;
-            } 
-            else if (currentSum < k) {
-                start++;
-            } 
-            else {
-                end--;
+            if(sum == target){
+                return true;
+            }
+            else if(sum < target){
+                left++;
+            }
+            else{
+                right--;
             }
         }
 
-        System.out.println(isPresent);
+        return false;
     }
 }
+
+/*
+Time Complexity : O(n)
+Space Complexity : O(1)
+*/

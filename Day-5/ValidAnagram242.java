@@ -1,43 +1,33 @@
-import java.util.Scanner;
+// Approach : Frequency Count
 
-public class ValidAnagram242 {
+class Solution{
 
-    static class Solution {
-        public boolean isAnagram(String s, String t) {
-            if (s.length() != t.length()) return false;
+    public boolean isAnagram(String first, String second){
 
-            int[] freq = new int[26];
-
-            for (char c : s.toCharArray()) {
-                freq[c - 'a']++;
-            }
-
-            for (char c : t.toCharArray()) {
-                freq[c - 'a']--;
-            }
-
-            for (int x : freq) {
-                if (x != 0) return false;
-            }
-
-            return true;
+        if(first.length() != second.length()){
+            return false;
         }
-    }
 
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        Solution sol = new Solution();
+        int[] count = new int[26];
 
-        System.out.print("Enter first string: ");
-        String s = sc.nextLine();
+        for(int i = 0; i < first.length(); i++){
 
-        System.out.print("Enter second string: ");
-        String t = sc.nextLine();
+            count[first.charAt(i) - 'a']++;
+            count[second.charAt(i) - 'a']--;
+        }
 
-        boolean result = sol.isAnagram(s, t);
+        for(int num : count){
 
-        System.out.println("Result: " + result);
+            if(num != 0){
+                return false;
+            }
+        }
 
-        sc.close();
+        return true;
     }
 }
+
+/*
+Time Complexity : O(n)
+Space Complexity : O(1)
+*/

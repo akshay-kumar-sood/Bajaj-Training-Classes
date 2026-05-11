@@ -1,45 +1,37 @@
-import java.util.Scanner;
+// Approach : Two Pointer
 
-public class ValidPalindrome125 {
+class Solution{
 
-    static class Solution {
-        public boolean isPalindrome(String s) {
-            int l = 0;
-            int r = s.length() - 1;
+    public boolean isPalindrome(String str){
 
-            while (l < r) {
-                while (l < r && !Character.isLetterOrDigit(s.charAt(l))) {
-                    l++;
-                }
+        str = str.toLowerCase();
 
-                while (l < r && !Character.isLetterOrDigit(s.charAt(r))) {
-                    r--;
-                }
+        int left = 0;
+        int right = str.length() - 1;
 
-                if (Character.toLowerCase(s.charAt(l)) !=
-                    Character.toLowerCase(s.charAt(r))) {
-                    return false;
-                }
+        while(left < right){
 
-                l++;
-                r--;
+            while(left < right && !Character.isLetterOrDigit(str.charAt(left))){
+                left++;
             }
 
-            return true;
+            while(left < right && !Character.isLetterOrDigit(str.charAt(right))){
+                right--;
+            }
+
+            if(str.charAt(left) != str.charAt(right)){
+                return false;
+            }
+
+            left++;
+            right--;
         }
-    }
 
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        Solution sol = new Solution();
-
-        System.out.print("Enter string: ");
-        String input = sc.nextLine();
-
-        boolean result = sol.isPalindrome(input);
-
-        System.out.println("Result: " + result);
-
-        sc.close();
+        return true;
     }
 }
+
+/*
+Time Complexity : O(n)
+Space Complexity : O(1)
+*/

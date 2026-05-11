@@ -1,36 +1,43 @@
-import java.util.HashMap;
+// Approach : Sliding Window + HashMap
 
-public class SlidingWindowTwoPointers {
-    public static void main(String[] args) {
+import java.util.*;
 
-        String s = "aabac";
-        int k = 2;
+class Solution{
+
+    public int longestSubstring(String str, int k){
 
         int left = 0;
-        int max = 0;
+        int ans = 0;
 
-        HashMap<Character, Integer> map = new HashMap<>();
+        HashMap<Character,Integer> map = new HashMap<>();
 
-        for (int right = 0; right < s.length(); right++) {
+        for(int right = 0; right < str.length(); right++){
 
-            char ch = s.charAt(right);
+            char ch = str.charAt(right);
+
             map.put(ch, map.getOrDefault(ch, 0) + 1);
 
-            while (map.size() > k) {
-                char leftChar = s.charAt(left);
-                map.put(leftChar, map.get(leftChar) - 1);
+            while(map.size() > k){
 
-                if (map.get(leftChar) == 0) {
-                    map.remove(leftChar);
+                char remove = str.charAt(left);
+
+                map.put(remove, map.get(remove) - 1);
+
+                if(map.get(remove) == 0){
+                    map.remove(remove);
                 }
+
                 left++;
             }
 
-            if (map.size() == k) {
-                max = Math.max(max, right - left + 1);
-            }
+            ans = Math.max(ans, right - left + 1);
         }
 
-        System.out.println(max);
+        return ans;
     }
 }
+
+/*
+Time Complexity : O(n)
+Space Complexity : O(k)
+*/

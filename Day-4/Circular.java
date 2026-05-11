@@ -1,19 +1,33 @@
-public class Circular {
-    public static void main(String[] args) {
-        int[]arr={8,-1,3,4};
-        int totalSum=0;
-        int maxSum=arr[0], currentMax=arr[0];
-        int minSum=arr[0], currentMin=arr[0];
-        for(int i=0; i<arr.length; i++){
-            totalSum+=arr[i];
-            if(i>0){
-                currentMax=Math.max(arr[i], currentMax+arr[i]);
-                maxSum=Math.max(maxSum,currentMax);
-                currentMin=Math.min(arr[i], currentMin+arr[i]);
-                minSum=Math.min(minSum,currentMin);
-            }
+// Approach : Array Rotation
+
+class Solution{
+
+    public void rotateArray(int[] arr, int k){
+
+        int n = arr.length;
+
+        k = k % n;
+
+        reverse(arr, 0, n - 1);
+        reverse(arr, 0, k - 1);
+        reverse(arr, k, n - 1);
     }
-    int circularSum=totalSum-minSum;
-    System.out.println("Maximum circular subarray sum is "+Math.max(maxSum, circularSum));
+
+    void reverse(int[] arr, int left, int right){
+
+        while(left < right){
+
+            int temp = arr[left];
+            arr[left] = arr[right];
+            arr[right] = temp;
+
+            left++;
+            right--;
+        }
+    }
 }
-}
+
+/*
+Time Complexity : O(n)
+Space Complexity : O(1)
+*/

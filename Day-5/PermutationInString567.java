@@ -1,52 +1,53 @@
-import java.util.Scanner;
+// Approach : Sliding Window
 
-public class PermutationInString567 {
+class Solution{
 
-    public static boolean checkInclusion(String s1, String s2) {
-        if (s1.length() > s2.length()) return false;
+    public boolean checkInclusion(String s1, String s2){
 
-        int[] freq = new int[26];
-
-        for (char c : s1.toCharArray()) {
-            freq[c - 'a']++;
+        if(s1.length() > s2.length()){
+            return false;
         }
 
-        int left = 0;
+        int[] first = new int[26];
+        int[] second = new int[26];
 
-        for (int right = 0; right < s2.length(); right++) {
-            freq[s2.charAt(right) - 'a']--;
+        for(int i = 0; i < s1.length(); i++){
 
-            if (right - left + 1 > s1.length()) {
-                freq[s2.charAt(left) - 'a']++;
-                left++;
+            first[s1.charAt(i) - 'a']++;
+            second[s2.charAt(i) - 'a']++;
+        }
+
+        if(match(first, second)){
+            return true;
+        }
+
+        for(int i = s1.length(); i < s2.length(); i++){
+
+            second[s2.charAt(i) - 'a']++;
+            second[s2.charAt(i - s1.length()) - 'a']--;
+
+            if(match(first, second)){
+                return true;
             }
-
-            if (isZero(freq)) return true;
         }
 
         return false;
     }
 
-    private static boolean isZero(int[] freq) {
-        for (int x : freq) {
-            if (x != 0) return false;
+    boolean match(int[] first, int[] second){
+
+        for(int i = 0; i < 26; i++){
+
+            if(first[i] != second[i]){
+                return false;
+            }
         }
+
         return true;
     }
-
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-
-        System.out.print("Enter s1: ");
-        String s1 = sc.nextLine();
-
-        System.out.print("Enter s2: ");
-        String s2 = sc.nextLine();
-
-        boolean result = checkInclusion(s1, s2);
-
-        System.out.println("Result: " + result);
-
-        sc.close();
-    }
 }
+
+/*
+Time Complexity : O(n)
+Space Complexity : O(1)
+*/

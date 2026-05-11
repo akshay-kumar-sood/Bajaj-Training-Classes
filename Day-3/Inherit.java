@@ -1,21 +1,15 @@
-public class Inherit {
-    public static void main(String[] args) {
-        child c=new child();
-        c.details();
-        c.dsa();
-        c.impl();
+// Approach : OOPs - Inheritance
+
+class Animal{
+
+    void sound(){
+        System.out.println("Animal Sound");
     }
 }
-class Parent{
-    void details(){
-        System.out.println("This is DSA class");
+
+class Dog extends Animal{
+
+    void bark(){
+        System.out.println("Dog Bark");
     }
-    void dsa(){
-        System.out.println("We are learning DSA");
-    }
-}
-class child extends Parent{
-    void impl(){
-        System.out.println("we are implementing dsa using java");
-    }   
 }

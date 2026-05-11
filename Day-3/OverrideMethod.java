@@ -1,19 +1,16 @@
-public class OverrideMethod {
-    public static void main(String[] args) {
-        Child c = new Child();
-        c.details();
+// Approach : OOPs - Method Overriding
+
+class Parent{
+
+    void show(){
+        System.out.println("Parent Method");
     }
 }
 
-class Parent {
-    void details(){
-        System.out.println("This is DSA class");
-    }
-}
+class Child extends Parent{
 
-class Child extends Parent {
     @Override
-    void details(){
-        System.out.println("This is child class");
+    void show(){
+        System.out.println("Child Method");
     }
 }

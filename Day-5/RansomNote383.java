@@ -1,38 +1,29 @@
-import java.util.Scanner;
+// Approach : Frequency Count
 
-public class RansomNote383 {
+class Solution{
 
-    static class Solution {
-        public boolean canConstruct(String ransomNote, String magazine) {
-            int[] freq = new int[26];
+    public boolean canConstruct(String ransomNote, String magazine){
 
-            for (char c : magazine.toCharArray()) {
-                freq[c - 'a']++;
-            }
+        int[] count = new int[26];
 
-            for (char c : ransomNote.toCharArray()) {
-                if (freq[c - 'a'] == 0) return false;
-                freq[c - 'a']--;
-            }
-
-            return true;
+        for(char ch : magazine.toCharArray()){
+            count[ch - 'a']++;
         }
-    }
 
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        Solution sol = new Solution();
+        for(char ch : ransomNote.toCharArray()){
 
-        System.out.print("Enter ransom note string: ");
-        String ransomNote = sc.nextLine();
+            if(count[ch - 'a'] == 0){
+                return false;
+            }
 
-        System.out.print("Enter magazine string: ");
-        String magazine = sc.nextLine();
+            count[ch - 'a']--;
+        }
 
-        boolean result = sol.canConstruct(ransomNote, magazine);
-
-        System.out.println("Result: " + result);
-
-        sc.close();
+        return true;
     }
 }
+
+/*
+Time Complexity : O(n)
+Space Complexity : O(1)
+*/

@@ -1,23 +1,32 @@
-public class BinarySearch {
-    public static void main(String[] args) {
-        int[] arr = {2, 4, 6, 8, 10, 12, 14, 16};
-        int target = 12;
-        int low=0, high=arr.length-1;
-        boolean found=false;
-        while(low<=high){
-            int mid=low+(high-low)/2;
-            if(arr[mid]==target){
-                System.out.println("Element found at index: "+mid);
-                found=true;
-                break;
-            }else if(arr[mid]<target){
-                low=mid+1;
-            }else{
-                high=mid-1;
+// Approach : Binary Search
+
+class Solution{
+
+    public int binarySearch(int[] arr, int target){
+
+        int left = 0;
+        int right = arr.length - 1;
+
+        while(left <= right){
+
+            int mid = left + (right - left) / 2;
+
+            if(arr[mid] == target){
+                return mid;
+            }
+            else if(arr[mid] < target){
+                left = mid + 1;
+            }
+            else{
+                right = mid - 1;
             }
         }
-        if(!found){
-            System.out.println("Element not found in the array.");
-        }
-    }   
+
+        return -1;
+    }
 }
+
+/*
+Time Complexity : O(log n)
+Space Complexity : O(1)
+*/

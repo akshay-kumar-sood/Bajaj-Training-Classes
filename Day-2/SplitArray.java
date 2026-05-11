@@ -1,24 +1,40 @@
-public class SplitArray {
-    public static void main(String[] args) {
-        int[]arr={1,3,4,-1,-5,2,6,0};
-        int totalSum=0;
-        for(int num:arr){
-            totalSum+=num;
+// Approach : Prefix Sum
+
+class Solution{
+
+    public boolean canSplit(int[] arr){
+
+        int total = 0;
+
+        for(int num : arr){
+            total += num;
         }
-        if(totalSum%3!=0){
-            System.out.println(false);
-            return;
-    }
-    int partSum=totalSum/3;
-    int currentSum=0;
-    int count=0;
-    for(int i=0; i<arr.length;i++){
-        currentSum+=arr[i];
-        if(currentSum==partSum){
-            count++;
-            currentSum=0;
+
+        if(total % 3 != 0){
+            return false;
         }
-    }
-    System.out.println(count>=3);
+
+        int target = total / 3;
+
+        int sum = 0;
+        int parts = 0;
+
+        for(int i = 0; i < arr.length; i++){
+
+            sum += arr[i];
+
+            if(sum == target){
+
+                parts++;
+                sum = 0;
+            }
+        }
+
+        return parts >= 3;
     }
 }
+
+/*
+Time Complexity : O(n)
+Space Complexity : O(1)
+*/

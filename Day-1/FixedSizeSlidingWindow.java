@@ -1,20 +1,30 @@
-public class FixedSizeSlidingWindow{
-    public static void main(String[] args) {
-        int arr[] ={1,12,-5,-6,50,3};
-        int k=4;
+// Approach : Fixed Size Sliding Window
 
-        int windowSum=0;
-        for(int i=0;i<arr.length;i++){
-            windowSum += arr[i];
-        }
-        int maxSum=windowSum;
+class Solution{
 
-        for(int i=k;i<arr.length;i++){
-            windowSum += arr[i] - arr[i-k];
-            maxSum = Math.max(maxSum,windowSum);
+    public double findMaxAverage(int[] arr, int k){
+
+        int sum = 0;
+
+        for(int i = 0; i < k; i++){
+            sum += arr[i];
         }
-        
-        double Avg = (double)maxSum/k;
-        System.out.println(Avg);
+
+        int maxSum = sum;
+
+        for(int i = k; i < arr.length; i++){
+
+            sum += arr[i];
+            sum -= arr[i - k];
+
+            maxSum = Math.max(maxSum, sum);
+        }
+
+        return (double)maxSum / k;
     }
 }
+
+/*
+Time Complexity : O(n)
+Space Complexity : O(1)
+*/

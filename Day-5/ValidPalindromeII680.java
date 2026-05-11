@@ -1,41 +1,44 @@
-import java.util.Scanner;
+// Approach : Two Pointer
 
-public class ValidPalindromeII680 {
+class Solution{
 
-    public static boolean validPalindrome(String s) {
-        int l = 0, r = s.length() - 1;
+    public boolean validPalindrome(String str){
 
-        while (l < r) {
-            if (s.charAt(l) != s.charAt(r)) {
-                return isPalindrome(s, l + 1, r) ||
-                       isPalindrome(s, l, r - 1);
+        int left = 0;
+        int right = str.length() - 1;
+
+        while(left < right){
+
+            if(str.charAt(left) != str.charAt(right)){
+
+                return check(str, left + 1, right) ||
+                       check(str, left, right - 1);
             }
-            l++;
-            r--;
+
+            left++;
+            right--;
         }
 
         return true;
     }
 
-    private static boolean isPalindrome(String s, int l, int r) {
-        while (l < r) {
-            if (s.charAt(l) != s.charAt(r)) return false;
-            l++;
-            r--;
+    boolean check(String str, int left, int right){
+
+        while(left < right){
+
+            if(str.charAt(left) != str.charAt(right)){
+                return false;
+            }
+
+            left++;
+            right--;
         }
+
         return true;
-    }
-
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-
-        System.out.print("Enter string: ");
-        String input = sc.nextLine();
-
-        boolean result = validPalindrome(input);
-
-        System.out.println("Result: " + result);
-
-        sc.close();
     }
 }
+
+/*
+Time Complexity : O(n)
+Space Complexity : O(1)
+*/

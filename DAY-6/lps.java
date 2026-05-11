@@ -1,73 +1,43 @@
-// public class lps {
+// Approach : Expand Around Center
 
-//     public static int[] computeLPS(String pattern) {
-//         int n = pattern.length();
-//         int[] lps = new int[n];
+class Solution{
 
-//         int len = 0;
-//         int i = 1;
+    public String longestPalindrome(String str){
 
-//         while (i < n) {
-//             if (pattern.charAt(i) == pattern.charAt(len)) {
-//                 len++;
-//                 lps[i] = len;
-//                 i++;
-//             } else {
-//                 if (len != 0) {
-//                     len = lps[len - 1];
-//                 } else {
-//                     lps[i] = 0;
-//                     i++;
-//                 }
-//             }
-//         }
+        String ans = "";
 
-//         return lps;
-//     }
+        for(int i = 0; i < str.length(); i++){
 
-//     public static void main(String[] args) {
-//         System.out.println("Try programiz.pro");
+            String odd = expand(str, i, i);
+            String even = expand(str, i, i + 1);
 
-//         String s1 = "ababaca";
-//         int[] lps = computeLPS(s1);
+            if(odd.length() > ans.length()){
+                ans = odd;
+            }
 
-//         for (int i = 0; i < lps.length; i++) {
-//             System.out.print(lps[i] + " ");
-//         }
-//     }
-// }
+            if(even.length() > ans.length()){
+                ans = even;
+            }
+        }
 
+        return ans;
+    }
 
+    String expand(String str, int left, int right){
 
-//pattern="abab"
-//index=0 susbstring-a lps=0
-//index=1 substring=ab lps=0
-//index=2 substring=aba lps=1
-//index=3 substring=aba lps=2
+        while(left >= 0 &&
+              right < str.length() &&
+              str.charAt(left) == str.charAt(right)){
 
-//lps=[0,0,1,2]
+            left--;
+            right++;
+        }
 
-//logic - 
+        return str.substring(left + 1, right);
+    }
+}
 
-//two [pointer ]- len=previous ki longest prefix length
-//i= current index
-
-//algorithm - lps[0]=0
-//agr len=0, i=1 - lps[0]=0
-//pattern[i]==pattern[length]
-//it means len++;
-//lps[i]=len ;
-//i++
-
-//agr len not equal to 0;
-//len=lps[len-1]
-//len==0 =lps[i]=0 i++;
-
-//pattern="ababaca"
-//lps[0]=0, len=0, i=1
-//lps[1]=0, len=0, i=1
-// lps[2]=1 len=1, i=2
-// lps[3]=2 len=2, i=3
-// lps[4]=333333 len=3, i=4
-
-// these two questions may be same
+/*
+Time Complexity : O(n²)
+Space Complexity : O(1)
+*/

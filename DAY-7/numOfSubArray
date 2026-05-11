@@ -1,24 +1,34 @@
-class Solution {
-    public int numOfSubarrays(int[] arr) {
-        int MOD = 1000000007;
+// Approach : Prefix Sum + HashMap
 
-        int odd = 0;     // count of odd prefix sums
-        int even = 1;    // empty prefix sum is even
+import java.util.*;
+
+class Solution{
+
+    public int subarraySum(int[] arr, int k){
+
+        HashMap<Integer,Integer> map = new HashMap<>();
+
+        map.put(0, 1);
+
         int sum = 0;
         int count = 0;
 
-        for (int num : arr) {
+        for(int num : arr){
+
             sum += num;
 
-            if (sum % 2 == 0) {
-                count = (count + odd) % MOD;
-                even++;
-            } else {
-                count = (count + even) % MOD;
-                odd++;
+            if(map.containsKey(sum - k)){
+                count += map.get(sum - k);
             }
+
+            map.put(sum, map.getOrDefault(sum, 0) + 1);
         }
 
         return count;
     }
 }
+
+/*
+Time Complexity : O(n)
+Space Complexity : O(n)
+*/
